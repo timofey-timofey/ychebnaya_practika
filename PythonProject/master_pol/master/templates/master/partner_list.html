@@ -1,0 +1,48 @@
+{% extends 'master/base.html' %}
+
+{% block title %}Партнеры - Мастер Пол{% endblock %}
+
+{% block content %}
+<div class="nav-menu">
+    <ul>
+        <li><a href="{% url 'partner_list' %}" class="active">Партнеры</a></li>
+        <li><a href="{% url 'sales_history' %}">История продаж</a></li>
+    </ul>
+</div>
+
+<div class="action-bar">
+    <a href="{% url 'partner_create' %}" class="btn btn-primary">Добавить партнера</a>
+</div>
+
+<div class="partner-grid">
+    {% for partner in partners %}
+    <div class="partner-card">
+        <div class="partner-header">
+            <span class="partner-type">{{ partner.type.name }}</span>
+            <span class="partner-rating">Рейтинг: {{ partner.reiting }}</span>
+        </div>
+        
+        <div class="partner-info">
+            <h3>{{ partner.name }}</h3>
+            <p><strong>Директор:</strong> {{ partner.CEO }}</p>
+            <p><strong>Телефон:</strong> {{ partner.phone }}</p>
+            <p><strong>Email:</strong> {{ partner.email }}</p>
+            <p><strong>Адрес:</strong> {{ partner.address }}</p>
+            <p><strong>ИНН:</strong> {{ partner.INU }}</p>
+        </div>
+        
+        <div class="partner-actions">
+            <a href="{% url 'partner_edit' partner.pk %}" class="btn btn-primary">Редактировать</a>
+            <form action="{% url 'partner_delete' partner.pk %}" method="post" style="display: inline;" onsubmit="return confirmDelete()">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Удалить</button>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+    <div class="no-partners">
+        <p>Партнеры не найдены. <a href="{% url 'partner_create' %}">Добавить первого партнера</a></p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

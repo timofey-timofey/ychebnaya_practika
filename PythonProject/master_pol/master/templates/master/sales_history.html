@@ -1,0 +1,51 @@
+{% extends 'master/base.html' %}
+
+{% block title %}История продаж - Мастер Пол{% endblock %}
+
+{% block content %}
+<div class="nav-menu">
+    <ul>
+        <li><a href="{% url 'partner_list' %}">Партнеры</a></li>
+        <li><a href="{% url 'sales_history' %}" class="active">История продаж</a></li>
+    </ul>
+</div>
+
+<div class="sales-history">
+    <h2>История продаж</h2>
+    
+    <div class="add-sale-form" style="margin-bottom: 2rem;">
+        <h3>Добавить продажу</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+                {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Добавить</button>
+            </div>
+        </form>
+    </div>
+    
+    <div class="sales-list">
+        {% for sale in sales %}
+        <div class="sale-item">
+            <div class="sale-header">
+                <span class="sale-partner">{{ sale.partner.name }}</span>
+                <span class="sale-date">{{ sale.sale_date|date:"d.m.Y" }}</span>
+            </div>
+            <div class="sale-details">
+                <p><strong>Позиция:</strong> {{ sale.product.name }}</p>
+                <p><strong>Количество:</strong> {{ sale.quantity }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-sales">
+            <p>Продажи не найдены. Добавьте первую продажу.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

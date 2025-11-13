@@ -1,0 +1,44 @@
+{% extends 'master/base.html' %}
+
+{% block title %}{{ title }} - Мастер Пол{% endblock %}
+
+{% block content %}
+<div class="nav-menu">
+    <ul>
+        <li><a href="{% url 'partner_list' %}">Партнеры</a></li>
+        <li><a href="{% url 'sales_history' %}">История продаж</a></li>
+    </ul>
+</div>
+
+<div class="form-container">
+    <h2>{{ title }}</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {% for field in form %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+            <div class="error-message">
+                {% for error in field.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if field.help_text %}
+            <div class="help-text">{{ field.help_text }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        
+        <div class="btn-group">
+            <a href="{% url 'partner_list' %}" class="btn btn-secondary">Отмена</a>
+            <button type="submit" class="btn btn-primary">
+                {% if partner %}Сохранить{% else %}Добавить{% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
